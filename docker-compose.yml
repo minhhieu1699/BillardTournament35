@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: billiards-postgres
+    environment:
+      POSTGRES_USER: billiards
+      POSTGRES_PASSWORD: billiards
+      POSTGRES_DB: billiards
+    ports:
+      - "5433:5432"
+    volumes:
+      - billiards_pg:/var/lib/postgresql/data
+
+volumes:
+  billiards_pg:

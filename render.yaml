@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: billiards-tournament
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Jwt__Issuer
+        value: billiards-tournament
+      - key: Jwt__Audience
+        value: billiards-web
+      - key: Jwt__Key
+        generateValue: true
+      - key: Admin__Email
+        value: admin@billiards.local
+      - key: Admin__Password
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: billiards-db
+          property: connectionString
+
+databases:
+  - name: billiards-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+    databaseName: billiards
+    user: billiards
